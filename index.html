@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kharcha – Expense Tracker</title>
+<meta name="claude:search" content="Expense tracker web app for recording income and spending in rupees. Add transactions with category, date and note, filter them, and see the balance and a category breakdown. Clean light and dark layout, similar to a simple budgeting app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>Kharcha</h1><button class="theme" id="theme" type="button">Dark mode</button></header>
+
+<section class="balance" aria-label="Summary">
+<p>Balance</p>
+<div class="big" id="bal">₹0</div>
+<div class="sums"><span>Income <b class="in" id="inc">₹0</b></span><span>Spent <b class="out" id="exp">₹0</b></span></div>
+</section>
+
+<div class="grid">
+<section class="panel" aria-label="Add transaction">
+<h2>Add transaction</h2>
+<div class="seg" role="radiogroup" aria-label="Type">
+<label><input type="radio" name="type" value="out" checked><span>Expense</span></label>
+<label><input type="radio" name="type" value="in"><span>Income</span></label>
+</div>
+<label for="amt">Amount (₹)</label>
+<input id="amt" type="number" min="1" step="1" inputmode="numeric" placeholder="250">
+<label for="cat">Category</label>
+<select id="cat"></select>
+<label for="date">Date</label>
+<input id="date" type="date">
+<label for="note">Note (optional)</label>
+<input id="note" type="text" maxlength="60" placeholder="Canteen lunch">
+<p class="err" id="err" role="alert"></p>
+<button class="add" id="add" type="button">Add transaction</button>
+</section>
+
+<div style="display:grid;gap:16px">
+<section class="panel" aria-label="Spending by category">
+<h2>Where your money went</h2>
+<div id="cats"></div>
+</section>
+<section class="panel" aria-label="Transactions">
+<h2>Transactions</h2>
+<div class="filters" id="filters">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="out" aria-pressed="false">Expenses</button>
+<button type="button" data-f="in" aria-pressed="false">Income</button>
+</div>
+<ul id="list"></ul>
+</section>
+</div>
+</div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
